@@ -2,7 +2,7 @@ name: Daily Lotto Sync
 
 on:
   schedule:
-    - cron: '45 13 * * *' # 9:45 PM Asia/Manila (UTC+8)
+    - cron: '22 13 * * *' # 9:22 PM Asia/Manila (UTC+8)
   workflow_dispatch:
 
 permissions:
