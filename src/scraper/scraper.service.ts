@@ -128,10 +128,23 @@ export class ScraperService {
       );
 
       this.logger.log(`Navigating to ${targetUrl}...`);
-      await page.goto(targetUrl, {
+      const response = await page.goto(targetUrl, {
         waitUntil: 'domcontentloaded',
         timeout: 60000,
       });
+
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      const pageInfo = await page.evaluate(() => ({
+        title: document.title,
+        text: (document.body?.innerText ?? '')
+          .replace(/\s+/g, ' ')
+          .slice(0, 1000),
+        selectCount: document.querySelectorAll('select').length,
+      }));
+      this.logger.log(
+        `PCSO response: status=${response?.status() ?? 'unknown'}, url=${page.url()}, title=${pageInfo.title}, selects=${pageInfo.selectCount}`,
+      );
+      this.logger.log(`PCSO page text: ${pageInfo.text}`);
 
       // 1. Wait for dropdown controls to mount in the DOM
       await page.waitForSelector('select', { timeout: 15000 });
